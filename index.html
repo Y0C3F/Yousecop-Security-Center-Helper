@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Yousecop Security Center Helper</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="stylesheet" href="assets/css/styles.css?v=4" />
+</head>
+<body>
+  <div class="sc-shell">
+    <!-- Sidebar -->
+    <aside class="sc-sidebar">
+      <div class="px-2 pb-3 flex flex-col items-center text-center gap-1">
+        <div class="w-14 h-14 rounded-full flex items-center justify-center" style="background: radial-gradient(circle at 35% 30%, #fff 0, #f472b6 18%, #a78bfa 40%, #1e3a8a 75%, #04060a 100%); box-shadow: 0 0 28px rgba(167,139,250,.55);">
+          <i data-lucide="shield-check" class="w-6 h-6 text-white"></i>
+        </div>
+        <div class="sc-brand-word">YOUSECOP</div>
+        <div class="text-[10px] text-slate-400 leading-tight">Security Center Helper</div>
+      </div>
+
+      <div class="sc-nav-group">Command</div>
+      <button class="sc-nav active" data-view="overview"><i data-lucide="layout-grid" class="w-4 h-4"></i>Overview</button>
+
+      <div class="sc-nav-group">Incident Response</div>
+      <button class="sc-nav" data-view="alerts"><i data-lucide="siren" class="w-4 h-4"></i>Alerts &amp; Advisories</button>
+      <button class="sc-nav" data-view="playbooks"><i data-lucide="book-open" class="w-4 h-4"></i>Playbooks</button>
+      <button class="sc-nav" data-view="timeline"><i data-lucide="clock" class="w-4 h-4"></i>Timeline Builder</button>
+      <button class="sc-nav" data-view="forensics"><i data-lucide="microscope" class="w-4 h-4"></i>Forensics</button>
+      <button class="sc-nav" data-view="risk"><i data-lucide="gauge" class="w-4 h-4"></i>Risk &amp; IOC</button>
+      <button class="sc-nav" data-view="templates"><i data-lucide="mail" class="w-4 h-4"></i>IR Templates</button>
+
+      <div class="sc-nav-group">Cloud Security</div>
+      <button class="sc-nav" data-view="cloud"><i data-lucide="cloud" class="w-4 h-4"></i>Cloud Hardening</button>
+      <button class="sc-nav" data-view="compare"><i data-lucide="columns-3" class="w-4 h-4"></i>Compare Clouds</button>
+
+      <div class="sc-quote">
+        Prepared. Contained. Recovered.
+        <div class="text-[11px] text-slate-500 mt-2">— YOUSECOP</div>
+      </div>
+    </aside>
+
+    <!-- Main -->
+    <div class="sc-main">
+      <header class="flex flex-wrap items-start justify-between gap-3">
+        <div>
+          <h1 id="sc-title" class="text-xl font-bold text-white">Security Operations Intelligence Layer</h1>
+          <p id="sc-subtitle" class="text-sm" style="color:#38bdf8">Incident Response. Cloud Security. Elevated.</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2.5">
+          <span class="sc-pill info" style="padding:6px 12px"><span class="inline-block w-2 h-2 rounded-full bg-emerald-400 animate-pulse mr-2"></span>LIVE SYNC (1s) <span id="sc-clock" class="font-mono ml-1.5">--:--:--</span><span id="sc-tick" class="font-mono text-[10px] text-cyan-300 ml-1.5">#0</span></span>
+          <select id="sc-source-filter" class="sc-select"><option value="All">All Sources</option></select>
+          <span id="sc-date" class="sc-input font-mono"></span>
+          <button id="btn-clear-all" class="sc-btn ghost">Clear Filters</button>
+        </div>
+      </header>
+
+      <!-- OVERVIEW -->
+      <section id="view-overview" class="sc-view active space-y-4">
+        <div class="grid grid-cols-1 xl:grid-cols-5 gap-4">
+          <div class="sc-panel xl:col-span-3">
+            <div class="flex items-center justify-between"><div class="sc-panel-title">Playbook Coverage Radar</div><span class="text-[11px] text-slate-500">derived from 22 IR playbooks</span></div>
+            <div class="flex flex-wrap items-center justify-center gap-6">
+              <svg id="ov-radar" viewBox="0 0 420 300" class="w-full max-w-[440px]"></svg>
+              <div class="space-y-3 min-w-[180px]">
+                <div class="text-[11px] tracking-widest text-slate-400">INCIDENT RISK SCORE (30d)</div>
+                <div class="flex items-end gap-3"><span id="ov-risk" class="text-5xl font-bold text-white">0</span><span class="text-slate-500 mb-1">/100</span><span id="ov-risk-pill" class="sc-pill low mb-2">LOW</span></div>
+                <svg id="ov-spark" viewBox="0 0 160 40" class="w-44"></svg>
+              </div>
+            </div>
+          </div>
+          <div class="xl:col-span-2 space-y-4">
+            <div class="sc-panel"><div class="sc-panel-title mb-2">Alerts Over Time</div><svg id="ov-line" viewBox="0 0 420 170" class="w-full"></svg></div>
+            <div class="sc-panel">
+              <div class="sc-panel-title mb-2">Key Insights</div>
+              <div class="flex items-center justify-between gap-3">
+                <ul id="ov-insights" class="text-[12.5px] space-y-2 text-slate-300"></ul>
+                <div class="w-16 h-16 rounded-full sc-glow-ring flex items-center justify-center shrink-0" style="border:3px solid #34d399;"><i data-lucide="radar" class="w-6 h-6 text-emerald-300"></i></div>
+              </div>
+              <button data-jump="alerts" class="text-xs mt-3" style="color:#38bdf8">View all alerts →</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+          <div class="sc-panel">
+            <div class="sc-panel-title mb-2">Playbook Severity Score</div>
+            <div class="flex items-center gap-4"><svg id="ov-donut" viewBox="0 0 120 120" class="w-32 h-32 shrink-0"></svg><div id="ov-donut-legend" class="text-[12.5px] space-y-1.5 flex-1"></div></div>
+            <button data-jump="playbooks" class="text-xs mt-2" style="color:#38bdf8">View playbooks →</button>
+          </div>
+          <div class="sc-panel">
+            <div class="sc-panel-title mb-1">Cloud Quick Wins</div>
+            <div class="flex items-baseline gap-2"><span id="ov-cloud-pct" class="text-3xl font-bold" style="color:#22d3ee">0%</span><span class="text-xs text-slate-400">Critical impact</span></div>
+            <svg id="ov-cloud-area" viewBox="0 0 260 70" class="w-full"></svg>
+            <div id="ov-cloud-bar" class="flex h-2 rounded overflow-hidden mt-1"></div>
+            <button data-jump="cloud" class="text-xs mt-2" style="color:#38bdf8">Open cloud hardening →</button>
+          </div>
+          <div class="sc-panel">
+            <div class="sc-panel-title mb-2">At-Risk Sources</div>
+            <div id="ov-risk-sources" class="text-[13px] divide-y divide-slate-800"></div>
+            <button data-jump="alerts" class="text-xs mt-2" style="color:#38bdf8">View all sources →</button>
+          </div>
+        </div>
+
+        <div class="sc-panel">
+          <div class="sc-panel-title mb-2">Playbook Complexity Correlation</div>
+          <div class="flex flex-wrap items-center gap-6">
+            <svg id="ov-scatter" viewBox="0 0 480 190" class="w-full max-w-[520px]"></svg>
+            <div class="space-y-2 flex-1 min-w-[220px]">
+              <div class="text-xs" style="color:#38bdf8">Correlation Insight</div>
+              <div class="flex items-center gap-3"><span id="ov-corr" class="text-4xl font-bold text-white">0</span><span id="ov-corr-pill" class="sc-pill info">-</span></div>
+              <p id="ov-corr-text" class="text-[12.5px] text-slate-400"></p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ALERTS -->
+      <section id="view-alerts" class="sc-view space-y-4">
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-3" id="al-stats"></div>
+        <div class="sc-panel flex flex-wrap items-center gap-3">
+          <div class="flex gap-1.5" id="al-time"></div>
+          <select id="al-sev" class="sc-select"><option value="all">All Severities</option><option value="critical">Critical</option><option value="high">High</option></select>
+          <input id="al-search" class="sc-input flex-1 min-w-[200px]" placeholder="Search alert, source, CVE..." />
+          <button id="btn-al-clear" class="sc-btn ghost">Clear Filters</button>
+          <button id="btn-al-csv" class="sc-btn">Export CSV</button>
+        </div>
+        <div class="sc-panel overflow-x-auto"><table class="sc-table"><thead><tr><th>ID</th><th>Source</th><th>Severity</th><th>Date</th><th>Advisory</th><th>Reference</th></tr></thead><tbody id="al-body"></tbody></table></div>
+      </section>
+
+      <!-- PLAYBOOKS -->
+      <section id="view-playbooks" class="sc-view space-y-4">
+        <div class="sc-panel flex flex-wrap items-center gap-3">
+          <input id="pb-search" class="sc-input flex-1 min-w-[200px]" placeholder="Search playbooks (ransomware, phishing, cloud...)" />
+          <select id="pb-sev" class="sc-select"><option value="all">All Severities</option><option value="critical">Critical</option><option value="high">High</option><option value="medium">Medium</option><option value="low">Low</option></select>
+          <button id="btn-pb-clear" class="sc-btn ghost">Clear Filters</button>
+          <span id="pb-count" class="text-xs text-slate-400"></span>
+        </div>
+        <div id="pb-grid" class="grid grid-cols-1 lg:grid-cols-2 gap-4"></div>
+      </section>
+
+      <!-- TIMELINE -->
+      <section id="view-timeline" class="sc-view space-y-4">
+        <div class="sc-panel space-y-3">
+          <div class="sc-panel-title">Incident Timeline Builder</div>
+          <div class="flex flex-wrap gap-2.5 items-end">
+            <div><label class="block text-[11px] text-slate-400 mb-1">Timestamp</label><input id="tl-ts" type="datetime-local" class="sc-input" /></div>
+            <div><label class="block text-[11px] text-slate-400 mb-1">Type</label>
+              <select id="tl-type" class="sc-select"><option>Initial Access</option><option>Detection</option><option>Containment</option><option>Eradication</option><option>Recovery</option><option>Communication</option></select></div>
+            <div class="flex-1 min-w-[220px]"><label class="block text-[11px] text-slate-400 mb-1">Description</label><input id="tl-desc" class="sc-input w-full" placeholder="Event description..." /></div>
+            <button id="btn-tl-add" class="sc-btn">+ Add Event</button>
+            <button id="btn-tl-export" class="sc-btn ghost">Export JSON</button>
+            <button id="btn-tl-clear" class="sc-btn ghost">Clear Timeline</button>
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div class="sc-panel" style="padding:12px"><div class="text-[11px] text-slate-400">MTTD (Initial Access → Detection)</div><div id="tl-mttd" class="text-2xl font-bold text-white">—</div></div>
+            <div class="sc-panel" style="padding:12px"><div class="text-[11px] text-slate-400">MTTR (Detection → Containment)</div><div id="tl-mttr" class="text-2xl font-bold text-white">—</div></div>
+          </div>
+        </div>
+        <div class="sc-panel"><div id="tl-list" class="space-y-2"></div></div>
+      </section>
+
+      <!-- FORENSICS -->
+      <section id="view-forensics" class="sc-view space-y-4">
+        <div class="sc-panel flex flex-wrap gap-2" id="fx-tabs"></div>
+        <div id="fx-grid" class="grid grid-cols-1 lg:grid-cols-2 gap-4"></div>
+      </section>
+
+      <!-- RISK & IOC -->
+      <section id="view-risk" class="sc-view space-y-4">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+          <div class="sc-panel space-y-3">
+            <div class="sc-panel-title">Risk Matrix (Likelihood × Impact)</div>
+            <div id="rk-matrix" class="grid grid-cols-6 gap-1.5 items-center text-[11px] text-slate-400"></div>
+            <div class="flex items-center gap-3"><span class="text-xs text-slate-400">Selected score</span><span id="rk-score" class="text-3xl font-bold text-white">9</span><span id="rk-rating" class="sc-pill medium">MEDIUM</span></div>
+          </div>
+          <div class="sc-panel space-y-3">
+            <div class="sc-panel-title">IOC Extractor</div>
+            <p class="text-xs text-slate-400">Paste logs or email bodies to extract IPs, domains, MD5 and SHA-256 hashes.</p>
+            <textarea id="ioc-input" rows="6" class="sc-textarea" placeholder="Paste log data here..."></textarea>
+            <div class="flex gap-2"><button id="btn-ioc-run" class="sc-btn">Extract IOCs</button><button id="btn-ioc-copy" class="sc-btn ghost">Copy Results</button><button id="btn-ioc-clear" class="sc-btn ghost">Clear</button></div>
+            <textarea id="ioc-output" rows="6" readonly class="sc-textarea"></textarea>
+          </div>
+        </div>
+      </section>
+
+      <!-- TEMPLATES -->
+      <section id="view-templates" class="sc-view space-y-4">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+          <div class="sc-panel space-y-3">
+            <div class="sc-panel-title">IR Communication Templates</div>
+            <select id="tp-select" class="sc-select w-full"></select>
+            <div id="tp-fields" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+          </div>
+          <div class="sc-panel space-y-3">
+            <div class="flex items-center justify-between"><div class="sc-panel-title">Rendered Message</div><button id="btn-tp-copy" class="sc-btn sm">Copy</button></div>
+            <textarea id="tp-output" rows="16" readonly class="sc-textarea"></textarea>
+          </div>
+        </div>
+      </section>
+
+      <!-- CLOUD -->
+      <section id="view-cloud" class="sc-view space-y-4">
+        <div class="sc-panel flex flex-wrap items-center gap-2" id="cl-tabs"></div>
+        <div class="sc-panel space-y-3"><div class="sc-panel-title">Architecture Security Lenses</div><div id="cl-lenses" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div></div>
+        <div class="sc-panel space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2"><div class="sc-panel-title">Quick Wins — Step-by-Step</div>
+            <select id="cl-impact" class="sc-select"><option value="all">All Impact</option><option value="Critical">Critical</option><option value="High">High</option></select></div>
+          <div id="cl-wins" class="grid grid-cols-1 lg:grid-cols-2 gap-3"></div>
+        </div>
+        <div class="sc-panel overflow-x-auto"><div class="sc-panel-title mb-2">Deep Security Checks</div><table class="sc-table"><thead><tr><th>Key Question</th><th>Evidence Request</th><th>Risk if Missing</th></tr></thead><tbody id="cl-deep"></tbody></table></div>
+      </section>
+
+      <!-- COMPARE -->
+      <section id="view-compare" class="sc-view space-y-4">
+        <div class="sc-panel flex flex-wrap items-center gap-2">
+          <button class="sc-tab active" data-cmp="mapping">Service Mapping</button>
+          <button class="sc-tab" data-cmp="security">Security &amp; Governance</button>
+          <button class="sc-tab" data-cmp="compute">Compute Security</button>
+          <button class="sc-tab" data-cmp="storage">Storage Security</button>
+          <select id="cmp-cat" class="sc-select ml-auto"><option value="all">All Categories</option></select>
+          <input id="cmp-search" class="sc-input" placeholder="Search feature..." />
+          <button id="btn-cmp-clear" class="sc-btn ghost">Clear Filters</button>
+        </div>
+        <div class="sc-panel overflow-x-auto"><table class="sc-table"><thead id="cmp-head"></thead><tbody id="cmp-body"></tbody></table></div>
+      </section>
+
+      <div class="sc-panel" style="padding:12px">
+        <div class="text-[11px] tracking-widest text-slate-500 mb-1">LIVE FEED CONSOLE</div>
+        <div id="sc-console" class="font-mono text-[11.5px] max-h-24 overflow-y-auto space-y-0.5"></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="sc-toasts"></div>
+  <script src="assets/js/data.js?v=4"></script>
+  <script src="assets/js/app.js?v=4"></script>
+</body>
+</html>

@@ -11,16 +11,34 @@
 
 ---
 
+## Project Context & Why It Exists
+
+During active security incidents and cloud security assessments, responders and architects need immediate access to **playbooks**, **MTTD/MTTR timeline tracking**, **DFIR commands**, **IOC extraction**, **stakeholder communication templates**, and **AWS/Azure/GCP hardening baselines** without waiting on heavy SOAR platforms.
+
+**Yousecop-Security-Center-Helper** unifies Incident Response and Multi-Cloud Security into a single offline-capable command center:
+- **1-Second Auto-Sync (`LIVE SYNC 1s`)**: Continuously rotates live advisory (`CISA`, `HivePro`, `Ermes`, `Cofense`), Cloud Posture (`AWS`, `Azure`, `GCP`, `Hybrid`), and SOC-IR radar telemetry every second.
+- **End-to-End IR Lifecycle**: Move seamlessly from alert triage to 22 step-by-step playbooks, MTTD/MTTR timeline reconstruction, 7-domain DFIR commands, 5×5 risk scoring, IOC parsing, and 20 ready-to-send IR templates.
+- **Multi-Cloud Hardening & Mapping**: Compare security, compute, and storage controls side-by-side across AWS, Azure, and GCP with actionable CLI quick wins.
+
+---
+
+## Screenshots
+
+### 1. Overview — ELIUS Dark-Neon Radar, Risk Score & 1s Live Sync
+![Yousecop-Security-Center-Helper Overview](docs/screenshots/security-center-overview.png)
+
+### 2. Playbook Severity Score, Cloud Quick Wins & At-Risk Sources
+![Yousecop-Security-Center-Helper Analytics](docs/screenshots/security-center-analytics.png)
+
+### 3. Multi-Cloud Hardening Center (AWS · Azure · GCP · Hybrid)
+![Yousecop-Security-Center-Helper Cloud Hardening](docs/screenshots/security-center-cloud.png)
+
+---
+
 ## Core Modules (9 Views)
 
-1. **Overview — Security Operations Intelligence Layer**
-   - 6-axis hexagonal **Playbook Coverage Radar** (`Endpoint & Malware`, `Identity & Access`, `Email & Phishing`, `Network & Perimeter`, `Cloud & Containers`, `Application & API`)
-   - 30-day **Incident Risk Score** & live sparkline
-   - **Alerts Over Time** line chart with glowing cyan endpoint badge
-   - **Key Insights** & **At-Risk Sources**
-   - **Playbook Severity Score** donut & **Cloud Quick Wins** distribution
-   - **Playbook Complexity Correlation** scatter plot with Pearson `r`
-2. **Alerts & Advisories** — Multi-source advisories (`CISA`, `HivePro`, `Ermes`, `Cofense`), time-window & severity filters, instant search, **Clear Filters**, and **CSV export**.
+1. **Overview — Security Operations Intelligence Layer** — 6-axis hexagonal Playbook Coverage Radar, 30-day Incident Risk Score + sparkline, Alerts Over Time line chart, Key Insights, Playbook Severity donut, Cloud Quick Wins, At-Risk Sources, and Playbook Complexity Correlation (Pearson `r`).
+2. **Alerts & Advisories** — Multi-source advisories (`CISA`, `HivePro`, `Ermes`, `Cofense`), time-window & severity filters, search, **Clear Filters**, and **CSV export**.
 3. **Playbooks (22 IR Playbooks)** — Step-by-step containment-to-recovery playbooks across `Critical`, `High`, `Medium`, and `Low` severities.
 4. **Timeline Builder** — Chronological incident events with automatic **MTTD** (*Mean Time To Detect*) and **MTTR** (*Mean Time To Respond*) calculation and **JSON export**.
 5. **Forensics Command Center** — 7 DFIR domains (`Windows`, `Linux`, `macOS`, `Cloud`, `Network`, `Memory`, `Malware`) with ready-to-run CLI commands.
@@ -31,14 +49,7 @@
 
 ---
 
-## 1-Second Auto-Sync & Clear Filters
-
-- **LIVE SYNC (1s)** runs automatically every `1000ms` without any user interaction, rotating across **Incident Advisory** (`CISA`, `HivePro`, `Ermes`, `Cofense`), **Cloud Posture** (`AWS`, `Azure`, `GCP`, `Hybrid`), and **SOC-IR Telemetry Heartbeat** pulses while updating the Overview, Alerts table, and Live Feed Console in real time.
-- **Clear Filters** buttons reset global source filters, Alerts, Playbooks, and Compare Clouds in one click.
-
----
-
-## Run Locally
+## Quick Start
 
 ```powershell
 git clone https://github.com/Y0C3F/Yousecop-Security-Center-Helper.git
@@ -46,4 +57,14 @@ cd Yousecop-Security-Center-Helper
 python -m http.server 8767 --bind 127.0.0.1
 ```
 
-Then open **http://127.0.0.1:8767** in your browser.
+Open **http://127.0.0.1:8767** in your browser.
+
+---
+
+## Contributing & Governance
+
+- [Mode Opératoire (FR)](MODE_OPERATOIRE.md)
+- [Contributing Guide](CONTRIBUTING.md)
+- [Security Policy](SECURITY.md)
+- [Code of Conduct](CODE_OF_CONDUCT.md)
+- [MIT License](LICENSE)

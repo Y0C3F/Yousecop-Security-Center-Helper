@@ -4,6 +4,7 @@
 [![Live Sync](https://img.shields.io/badge/Auto--Sync-1s_Real--Time-10b981?style=for-the-badge)](MODE_OPERATOIRE.md)
 [![UI Theme](https://img.shields.io/badge/Theme-ELIUS_Dark--Neon-22d3ee?style=for-the-badge)](index.html)
 [![License: MIT](https://img.shields.io/badge/License-MIT-6366f1?style=for-the-badge)](LICENSE)
+[![Live Demo](https://img.shields.io/badge/Live_Demo-GitHub_Pages-0ea5e9?style=for-the-badge)](https://y0c3f.github.io/Yousecop-Security-Center-Helper/)
 
 **Yousecop-Security-Center-Helper** is a standalone, zero-backend cybersecurity operations web application extracted from **YouSecOps**, uniting the **🚨 Incident Response Center** and **☁️ Cloud Security Center** inside an **ELIUS-inspired dark-neon obsidian interface** (`#04060a` canvas, `#070b11` glowing cyan-bordered panels) with **1-second automatic real-time synchronization** and **Clear Filters** across all views.
 
